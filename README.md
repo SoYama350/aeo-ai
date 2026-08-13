@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# AEO.ai
 
-First, run the development server:
+**Score your content for AI-search citation readiness — and get actionable fixes.**
+
+An "Answer Engine Optimization" SaaS that analyzes content against how AI answer
+engines (ChatGPT, Perplexity, Google AI Overviews) parse and cite it, returns an AEO
+score, and recommends improvements.
+
+🌐 **Live demo:** https://my-business-opencode.vercel.app
+
+</div>
+
+---
+
+## ✨ Features
+
+- **AEO scoring** — content is scored 0–100 with sub-metrics: citation readiness, question coverage, and structural quality.
+- **AI-powered analysis** — uses OpenRouter (GPT-4o-mini) with structured JSON output to produce scores + recommendations.
+- **Freemium usage limits** — free tier (5 analyses/day) vs Pro/Enterprise (100/day), with automatic daily reset.
+- **Subscriptions & payments** — Lemon Squeezy checkout + webhooks for Pro upgrades.
+- **Auth** — GitHub OAuth via NextAuth, with session-based route protection.
+- **History** — past analyses are saved per user and viewable on a history page.
+- **Data export** — export your analyses.
+
+## 🧱 Tech stack
+
+| Layer | Technology |
+|------|------------|
+| Framework | Next.js (App Router), TypeScript |
+| Auth | NextAuth v5 (GitHub provider) |
+| Database | Supabase (PostgreSQL) with Row Level Security |
+| AI | OpenRouter API (GPT-4o-mini, JSON mode) |
+| Payments | Lemon Squeezy (checkout + webhooks) |
+| UI | Tailwind CSS, Shadcn UI, Lucide icons |
+| Deployment | Vercel |
+
+## 🚀 Getting started
+
+**Prerequisites:** Node.js 18+, a [Supabase](https://supabase.com) project, an [OpenRouter](https://openrouter.ai) API key, a [Lemon Squeezy](https://lemonsqueezy.com) account, and a GitHub OAuth app.
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment
+cp .env.example .env.local
+#   fill in Supabase, OpenRouter, Lemon Squeezy, and NextAuth/GitHub OAuth vars
+
+# 3. Apply the database schema
+#    Run supabase-schema.sql and rls-policies.sql in the Supabase SQL editor
+#    (migrations also live under supabase/migrations/)
+
+# 4. Run the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See [`.env.example`](./.env.example) for the full list: Supabase URL/keys, OpenRouter key, Lemon Squeezy keys/IDs/webhook secret, NextAuth secret, and the public app URL.
 
-## Learn More
+> ℹ️ Without env vars configured the app runs in a mock Supabase mode (see `src/lib/supabase.ts`) so the UI is explorable without a backend.
 
-To learn more about Next.js, take a look at the following resources:
+## 🗄️ Database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `profiles` — user profile + subscription tier + daily usage counters
+- `analyses` — saved AEO analyses (scores, recommendations, content snippet)
+- Migrations in [`supabase/migrations/`](./supabase/migrations/); standalone SQL in [`supabase-schema.sql`](./supabase-schema.sql) and [`rls-policies.sql`](./rls-policies.sql).
+- Row Level Security is enforced via [`rls-policies.sql`](./rls-policies.sql).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📜 License
 
-## Deploy on Vercel
+MIT — see [LICENSE](./LICENSE).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<div align="center">
+<sub>AEO.ai — Answer Engine Optimization.</sub>
+</div>
