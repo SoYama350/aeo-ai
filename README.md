@@ -14,6 +14,15 @@ score, and recommends improvements.
 
 ---
 
+## 📸 Screenshot
+
+| |
+|---|
+| **Landing hero** — URL analyzer + "See Demo" + pricing/feature sections (captured from the production build, no env vars needed for this page) |
+| <img src="docs/screenshots/landing-hero.png" width="760" alt="AEO.ai landing — URL analyzer hero"> |
+
+*Dashboard/history need Supabase + OpenRouter env vars — those screenshots will be added once deployed.*
+
 ## ✨ Features
 
 - **AEO scoring** — content is scored 0–100 with sub-metrics: citation readiness, question coverage, and structural quality.
